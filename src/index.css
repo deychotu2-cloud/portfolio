@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+::selection {
+  background: #22d3ee;
+  color: #080b18;
+}
+
+/* Animated Background */
+
+.glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -1;
+  animation: floatingGlow 8s infinite alternate ease-in-out;
+}
+
+.glow-one {
+  background: cyan;
+  top: 10%;
+  left: 5%;
+}
+
+.glow-two {
+  background: purple;
+  bottom: 10%;
+  right: 5%;
+}
+
+@keyframes floatingGlow {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(80px);
+  }
+}
+
+/* Typing Cursor */
+
+.typing-cursor {
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Reduced Motion Preference */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .glow,
+  .typing-cursor {
+    animation: none;
+  }
+}
+/* About section editor glow */
+
+.code-editor {
+  animation: editorGlow 4s ease-in-out infinite;
+}
+
+@keyframes editorGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.08);
+    border-color: rgba(34, 211, 238, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.18);
+    border-color: rgba(168, 85, 247, 0.5);
+  }
+}
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#22d3ee, #a855f7);
+  border-radius: 10px;
+}
+
+/* Text selection */
+
+::selection {
+  background: #22d3ee;
+  color: #080b18;
+}
+
+/* Page opening animation */
+
+#root {
+  animation: pageEntry 0.8s ease-out;
+}
+
+@keyframes pageEntry {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animated background */
+
+body {
+  background-color: #080b18;
+}
+
+#root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+
+  background-image: radial-gradient(
+    rgba(34, 211, 238, 0.15) 1px,
+    transparent 1px
+  );
+
+  background-size: 45px 45px;
+  animation: backgroundMove 25s linear infinite;
+}
+
+@keyframes backgroundMove {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 45px 90px;
+  }
+}
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+  #root,
+  #root::before,
+  .code-editor {
+    animation: none;
+  }
+}
