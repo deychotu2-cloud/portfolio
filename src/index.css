@@ -1924,3 +1924,24 @@ footer a:hover {
 .intro-bubbles {
   display: none;
 }
+.live-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  margin-top: 15px;
+  background: #ff3038;
+  color: white;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.live-demo:hover {
+  background: #ff5058;
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #ff303870;
+}

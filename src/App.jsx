@@ -63,6 +63,7 @@ const projects = [
       "A restaurant website with a simple and modern frontend interface.",
     stack: ["Frontend", "Web"],
     url: "https://github.com/deychotu2-cloud/rstrooo",
+    live: "https://deychotu2-cloud.github.io/rstrooo/",
   },
   {
     name: "Post Management",
@@ -71,6 +72,7 @@ const projects = [
       "An application for creating and managing posts.",
     stack: ["Web Development"],
     url: "https://github.com/deychotu2-cloud/popst-management",
+    live: "https://deychotu2-cloud.github.io/popst-management/",
   },
   {
     name: "Bank Project",
@@ -87,6 +89,7 @@ const projects = [
       "A utility project for working with PNG images.",
     stack: ["Utility", "Web"],
     url: "https://github.com/deychotu2-cloud/pro-png-maker",
+    live: "https://deychotu2-cloud.github.io/png-maker/",
   },
   {
     name: "Loan EMI Calculator",
@@ -95,6 +98,7 @@ const projects = [
       "A simple application for calculating loan installments.",
     stack: ["Calculator", "Web"],
     url: "https://github.com/deychotu2-cloud/LOAN-EMI-CALCULATOR-",
+    live: "https://deychotu2-cloud.github.io/LOAN-EMI-CALCULATOR-/",
   },
 ];
 
@@ -141,11 +145,12 @@ function App() {
     ).matches;
 
     if (reducedMotion) return;
-const lenis = new Lenis({
-  duration: 1.2,
-  smoothWheel: true,
-  anchors: true,
-});
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      smoothWheel: true,
+      anchors: true,
+    });
 
     const update = (time) => {
       lenis.raf(time * 1000);
@@ -159,7 +164,6 @@ const lenis = new Lenis({
         defaults: {
           ease: "power4.out",
         },
-
         scrollTrigger: {
           trigger: ".hero",
           start: "top 70%",
@@ -173,47 +177,68 @@ const lenis = new Lenis({
         opacity: 0,
         duration: 1,
       })
-        .from(".hero-label span", {
-          x: (i) => (i === 0 ? -300 : 300),
-          opacity: 0,
-          duration: 1,
-          stagger: 0.1,
-        }, "-=0.7")
 
-        .from(".hero-title", {
-          y: -250,
-          rotation: -15,
-          scale: 1.5,
-          opacity: 0,
-          duration: 1.8,
-        }, "-=0.8")
+        .from(
+          ".hero-label span",
+          {
+            x: (i) => (i === 0 ? -300 : 300),
+            opacity: 0,
+            duration: 1,
+            stagger: 0.1,
+          },
+          "-=0.7"
+        )
 
-        .from(".hero-portrait", {
-          y: 400,
-          rotation: 20,
-          scale: 0.3,
-          opacity: 0,
-          duration: 1.8,
-          ease: "back.out(1.3)",
-        }, "-=1.4")
+        .from(
+          ".hero-title",
+          {
+            y: -250,
+            rotation: -15,
+            scale: 1.5,
+            opacity: 0,
+            duration: 1.8,
+          },
+          "-=0.8"
+        )
 
-        .from(".floating-tag", {
-          x: (i) => (i % 2 === 0 ? -600 : 600),
-          rotation: (i) => (i % 2 === 0 ? -90 : 90),
-          scale: 0,
-          opacity: 0,
-          duration: 1.4,
-          stagger: 0.15,
-          ease: "back.out(1.5)",
-        }, "-=1.2")
+        .from(
+          ".hero-portrait",
+          {
+            y: 400,
+            rotation: 20,
+            scale: 0.3,
+            opacity: 0,
+            duration: 1.8,
+            ease: "back.out(1.3)",
+          },
+          "-=1.4"
+        )
 
-        .from(".hero-bottom > *", {
-          y: 200,
-          opacity: 0,
-          rotation: 10,
-          duration: 1.2,
-          stagger: 0.2,
-        }, "-=0.8");
+        .from(
+          ".floating-tag",
+          {
+            x: (i) => (i % 2 === 0 ? -600 : 600),
+            rotation: (i) => (i % 2 === 0 ? -90 : 90),
+            scale: 0,
+            opacity: 0,
+            duration: 1.4,
+            stagger: 0.15,
+            ease: "back.out(1.5)",
+          },
+          "-=1.2"
+        )
+
+        .from(
+          ".hero-bottom > *",
+          {
+            y: 200,
+            opacity: 0,
+            rotation: 10,
+            duration: 1.2,
+            stagger: 0.2,
+          },
+          "-=0.8"
+        );
 
       gsap.utils.toArray(".reveal").forEach((element) => {
         gsap.from(element, {
@@ -228,8 +253,6 @@ const lenis = new Lenis({
           },
         });
       });
-
-
     }, root);
 
     const moveCursor = (event) => {
@@ -252,21 +275,25 @@ const lenis = new Lenis({
   return (
     <div ref={root} className="website">
       <div ref={cursor} className="cursor-glow" />
+
       <div className="noise" />
+
+      {/* BACKGROUND BUBBLES */}
+
       <div className="website-bubbles" aria-hidden="true">
-  {Array.from({ length: 40 }, (_, i) => (
-    <span
-      key={i}
-      style={{
-        "--x": `${(i * 37) % 100}%`,
-        "--size": `${10 + (i * 13) % 70}px`,
-        "--duration": `${6 + (i % 8)}s`,
-        "--delay": `${-(i % 12)}s`,
-        "--drift": `${i % 2 === 0 ? 100 : -100}px`,
-      }}
-    />
-  ))}
-</div>
+        {Array.from({ length: 40 }, (_, i) => (
+          <span
+            key={i}
+            style={{
+              "--x": `${(i * 37) % 100}%`,
+              "--size": `${10 + (i * 13) % 70}px`,
+              "--duration": `${6 + (i % 8)}s`,
+              "--delay": `${-(i % 12)}s`,
+              "--drift": `${i % 2 === 0 ? 100 : -100}px`,
+            }}
+          />
+        ))}
+      </div>
 
       {/* NAVBAR */}
 
@@ -311,10 +338,11 @@ const lenis = new Lenis({
         )}
       </nav>
 
-      {/* HERO */}
+      {/* HERO SECTION */}
 
       <section id="home" className="hero">
         <div className="hero-grid" />
+
         <div className="red-glow" />
 
         <div className="hero-label">
@@ -378,7 +406,11 @@ const lenis = new Lenis({
             </div>
           </div>
 
-          <a href="#about" className="scroll-button">
+          <a
+            href="#about"
+            className="scroll-button"
+            aria-label="Scroll to about section"
+          >
             <FaArrowDown />
           </a>
 
@@ -406,7 +438,7 @@ const lenis = new Lenis({
         </div>
       </div>
 
-      {/* ABOUT */}
+      {/* ABOUT SECTION */}
 
       <section id="about" className="section">
         <div className="section-label reveal">
@@ -432,23 +464,45 @@ const lenis = new Lenis({
             <pre>
               <code>
                 <span className="code-red">class </span>
-                <span className="code-yellow">Developer</span>
+
+                <span className="code-yellow">
+                  Developer
+                </span>
+
                 {":\n\n"}
                 {"    "}
+
                 <span className="code-red">def </span>
+
                 {"__init__(self):\n"}
                 {"        self.name = "}
-                <span className="code-green">"Arpan Dey"</span>
+
+                <span className="code-green">
+                  "Arpan Dey"
+                </span>
+
                 {"\n        self.role = "}
+
                 <span className="code-green">
                   "Python Developer"
                 </span>
+
                 {"\n        self.focus = "}
-                <span className="code-green">"Backend"</span>
+
+                <span className="code-green">
+                  "Backend"
+                </span>
+
                 {"\n\n    "}
+
                 <span className="code-red">def </span>
+
                 {"build(self):\n        "}
-                <span className="code-red">return </span>
+
+                <span className="code-red">
+                  return{" "}
+                </span>
+
                 <span className="code-green">
                   "Keep improving"
                 </span>
@@ -492,7 +546,7 @@ const lenis = new Lenis({
         </div>
       </section>
 
-      {/* SKILLS */}
+      {/* SKILLS SECTION */}
 
       <section id="skills" className="section">
         <div className="section-label reveal">
@@ -518,7 +572,7 @@ const lenis = new Lenis({
         </div>
       </section>
 
-      {/* PROJECTS */}
+      {/* PROJECTS SECTION */}
 
       <section id="projects" className="section">
         <div className="section-label reveal">
@@ -546,8 +600,6 @@ const lenis = new Lenis({
                   </span>
                 )}
               </div>
-
-              {/* Animated Project Preview */}
 
               <div className="project-visual">
                 <span className="project-bg-number">
@@ -581,14 +633,31 @@ const lenis = new Lenis({
                 ))}
               </div>
 
+              {/* GITHUB SOURCE LINK */}
+
               <a
                 href={project.url}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="project-link"
               >
-                VIEW SOURCE <FaArrowUpRightFromSquare />
+                VIEW SOURCE
+                <FaArrowUpRightFromSquare />
               </a>
+
+              {/* LIVE DEMO LINK */}
+
+              {project.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="live-demo"
+                >
+                  LIVE DEMO
+                  <FaArrowUpRightFromSquare />
+                </a>
+              )}
             </article>
           ))}
         </div>
@@ -596,14 +665,15 @@ const lenis = new Lenis({
         <a
           href="https://github.com/deychotu2-cloud"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="outline-button"
         >
-          VIEW ALL PROJECTS <FaArrowUpRightFromSquare />
+          VIEW ALL PROJECTS
+          <FaArrowUpRightFromSquare />
         </a>
       </section>
 
-      {/* EXPERIENCE */}
+      {/* EXPERIENCE SECTION */}
 
       <section id="experience" className="section">
         <div className="section-label reveal">
@@ -630,7 +700,9 @@ const lenis = new Lenis({
             </p>
           </div>
 
-          <span className="ongoing">● ONGOING</span>
+          <span className="ongoing">
+            ● ONGOING
+          </span>
         </div>
 
         <div className="experience-card reveal">
@@ -644,7 +716,7 @@ const lenis = new Lenis({
         </div>
       </section>
 
-      {/* CONTACT */}
+      {/* CONTACT SECTION */}
 
       <section id="contact" className="section contact">
         <div className="section-label reveal">
@@ -667,7 +739,7 @@ const lenis = new Lenis({
               key={name}
               href={url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <Icon />
 
