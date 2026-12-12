@@ -1921,3 +1921,6 @@ footer a:hover {
     display: none;
   }
 }
+.intro-bubbles {
+  display: none;
+}
