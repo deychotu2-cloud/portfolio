@@ -141,11 +141,11 @@ function App() {
     ).matches;
 
     if (reducedMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.2,
-      smoothWheel: true,
-    });
+const lenis = new Lenis({
+  duration: 1.2,
+  smoothWheel: true,
+  anchors: true,
+});
 
     const update = (time) => {
       lenis.raf(time * 1000);
@@ -156,64 +156,64 @@ function App() {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-  defaults: {
-    ease: "power4.out",
-  },
+        defaults: {
+          ease: "power4.out",
+        },
 
-  scrollTrigger: {
-    trigger: ".hero",
-    start: "top 70%",
-    end: "bottom 30%",
-    toggleActions: "play none restart none",
-  },
-});
+        scrollTrigger: {
+          trigger: ".hero",
+          start: "top 70%",
+          end: "bottom 30%",
+          toggleActions: "play none restart none",
+        },
+      });
 
-tl.from(".navbar", {
-  y: -150,
-  opacity: 0,
-  duration: 1,
-})
-  .from(".hero-label span", {
-    x: (i) => (i === 0 ? -300 : 300),
-    opacity: 0,
-    duration: 1,
-    stagger: 0.1,
-  }, "-=0.7")
+      tl.from(".navbar", {
+        y: -150,
+        opacity: 0,
+        duration: 1,
+      })
+        .from(".hero-label span", {
+          x: (i) => (i === 0 ? -300 : 300),
+          opacity: 0,
+          duration: 1,
+          stagger: 0.1,
+        }, "-=0.7")
 
-  .from(".hero-title", {
-    y: -250,
-    rotation: -15,
-    scale: 1.5,
-    opacity: 0,
-    duration: 1.8,
-  }, "-=0.8")
+        .from(".hero-title", {
+          y: -250,
+          rotation: -15,
+          scale: 1.5,
+          opacity: 0,
+          duration: 1.8,
+        }, "-=0.8")
 
-  .from(".hero-portrait", {
-    y: 400,
-    rotation: 20,
-    scale: 0.3,
-    opacity: 0,
-    duration: 1.8,
-    ease: "back.out(1.3)",
-  }, "-=1.4")
+        .from(".hero-portrait", {
+          y: 400,
+          rotation: 20,
+          scale: 0.3,
+          opacity: 0,
+          duration: 1.8,
+          ease: "back.out(1.3)",
+        }, "-=1.4")
 
-  .from(".floating-tag", {
-    x: (i) => (i % 2 === 0 ? -600 : 600),
-    rotation: (i) => (i % 2 === 0 ? -90 : 90),
-    scale: 0,
-    opacity: 0,
-    duration: 1.4,
-    stagger: 0.15,
-    ease: "back.out(1.5)",
-  }, "-=1.2")
+        .from(".floating-tag", {
+          x: (i) => (i % 2 === 0 ? -600 : 600),
+          rotation: (i) => (i % 2 === 0 ? -90 : 90),
+          scale: 0,
+          opacity: 0,
+          duration: 1.4,
+          stagger: 0.15,
+          ease: "back.out(1.5)",
+        }, "-=1.2")
 
-  .from(".hero-bottom > *", {
-    y: 200,
-    opacity: 0,
-    rotation: 10,
-    duration: 1.2,
-    stagger: 0.2,
-  }, "-=0.8");
+        .from(".hero-bottom > *", {
+          y: 200,
+          opacity: 0,
+          rotation: 10,
+          duration: 1.2,
+          stagger: 0.2,
+        }, "-=0.8");
 
       gsap.utils.toArray(".reveal").forEach((element) => {
         gsap.from(element, {
@@ -229,7 +229,7 @@ tl.from(".navbar", {
         });
       });
 
-      
+
     }, root);
 
     const moveCursor = (event) => {
@@ -253,6 +253,20 @@ tl.from(".navbar", {
     <div ref={root} className="website">
       <div ref={cursor} className="cursor-glow" />
       <div className="noise" />
+      <div className="website-bubbles" aria-hidden="true">
+  {Array.from({ length: 40 }, (_, i) => (
+    <span
+      key={i}
+      style={{
+        "--x": `${(i * 37) % 100}%`,
+        "--size": `${10 + (i * 13) % 70}px`,
+        "--duration": `${6 + (i % 8)}s`,
+        "--delay": `${-(i % 12)}s`,
+        "--drift": `${i % 2 === 0 ? 100 : -100}px`,
+      }}
+    />
+  ))}
+</div>
 
       {/* NAVBAR */}
 
@@ -354,9 +368,14 @@ tl.from(".navbar", {
               ARPAN DEY<span>.</span>
             </h2>
 
-            <p className="hero-role">
-              Python Developer / Backend Developer
-            </p>
+            <div className="hero-role role-flip">
+              <div className="role-track">
+                <span>Python Developer</span>
+                <span>Backend Developer</span>
+                <span>Full Stack Developer</span>
+                <span>Python Developer</span>
+              </div>
+            </div>
           </div>
 
           <a href="#about" className="scroll-button">
