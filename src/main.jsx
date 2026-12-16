@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { StrictMode, useState, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -27,5 +28,6 @@ function Portfolio() {
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Portfolio />
+    <Analytics />
   </StrictMode>
 );
